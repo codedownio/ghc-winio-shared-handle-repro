@@ -72,8 +72,9 @@ ntoskrnl.exe!NtTerminateThread
 
 A handle becomes shared in several ways: it's inheritable when a child process is created, it's
 duplicated into another process, or it was inherited from the parent. `openFile` creates handles that
-aren't inheritable, but sockets from the `network` package are inheritable (fixed in
-https://github.com/haskell/network/pull/TODO), and any library or program can share a handle.
+aren't inheritable, but sockets from the `network` package were (see
+https://github.com/codedownio/network/tree/windows-socket-no-inherit), and any library or program
+can share a handle.
 
 `c/thread-agnostic-io.c` shows the Windows behaviour without GHC, on sockets:
 
